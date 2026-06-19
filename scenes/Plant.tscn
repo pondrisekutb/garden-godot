@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cyvgm0bd7w7ud"]
+
+[ext_resource type="Script" uid="uid://chlgr4vme4o4s" path="res://scripts/Plant.gd" id="1_hjoi0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hjoi0"]
+
+[node name="Plant" type="Node3D" unique_id=1735655145 groups=["plants"]]
+script = ExtResource("1_hjoi0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=653165600]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1954914946]
+shape = SubResource("CapsuleShape3D_hjoi0")
+
+[node name="Timer" type="Timer" parent="." unique_id=1028132740]
+
+[node name="RotTimer" type="Timer" parent="." unique_id=551387579]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=237115574]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+billboard = 1
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_input_event"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bciio4a8thmwc"]
+
+[ext_resource type="Script" uid="uid://cmfndrkv5kkie" path="res://scripts/Main.gd" id="1_elqb8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elqb8"]
+albedo_color = Color(0.2357224, 0.17644662, 0.05658546, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qnwvq"]
+material = SubResource("StandardMaterial3D_elqb8")
+size = Vector2(8, 8)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_elqb8"]
+
+[sub_resource type="Environment" id="Environment_elqb8"]
+
+[sub_resource type="Gradient" id="Gradient_elqb8"]
+offsets = PackedFloat32Array(0, 0.5527523, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rvslj"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0bbpv"]
+noise = SubResource("FastNoiseLite_rvslj")
+color_ramp = SubResource("Gradient_elqb8")
+
+[node name="Main" type="Node3D" unique_id=204460448]
+script = ExtResource("1_elqb8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=381518849]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=703409185]
+mesh = SubResource("PlaneMesh_qnwvq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1623558604]
+shape = SubResource("WorldBoundaryShape3D_elqb8")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=508408272]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0.23818064, 6.2959127, 6.657671)
+environment = SubResource("Environment_elqb8")
+size = 10.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1363034431]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 3.6320605, 0)
+
+[node name="Grid" type="Node3D" parent="." unique_id=1987421069]
+
+[node name="Decal" type="Decal" parent="." unique_id=2137145260]
+texture_albedo = SubResource("NoiseTexture2D_0bbpv")
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]

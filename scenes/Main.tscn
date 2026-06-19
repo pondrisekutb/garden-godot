@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://bciio4a8thmwc"]
+
+[ext_resource type="Script" uid="uid://cmfndrkv5kkie" path="res://scripts/Main.gd" id="1_elqb8"]
+[ext_resource type="Texture2D" uid="uid://ccomxbbpl7uke" path="res://assets/icons/left.png" id="2_nxtc6"]
+[ext_resource type="Script" uid="uid://l32bvupx6y8f" path="res://scripts/CameraManager.gd" id="2_qmy6f"]
+[ext_resource type="Texture2D" uid="uid://dr38jnd4twuen" path="res://assets/icons/left-hover.png" id="3_jlsqs"]
+[ext_resource type="Texture2D" uid="uid://c87x60cqorpqs" path="res://assets/icons/left-disabled.png" id="4_q8u5g"]
+[ext_resource type="Texture2D" uid="uid://bbt8v3lxbv8f4" path="res://assets/icons/right.png" id="5_lhr70"]
+[ext_resource type="Texture2D" uid="uid://d4i37o28nve4f" path="res://assets/plant/Cosmo.png" id="6_3p2gp"]
+[ext_resource type="Texture2D" uid="uid://j02u51grh7ke" path="res://assets/icons/right-hover.png" id="6_wp0k4"]
+[ext_resource type="Texture2D" uid="uid://bitkql0jibimj" path="res://assets/icons/right-disabled.png" id="7_bjd11"]
+[ext_resource type="Script" uid="uid://1o2mnb6p3ktb" path="res://scripts/HUDManager.gd" id="8_jlsqs"]
+[ext_resource type="Texture2D" uid="uid://hsl6fabi20bm" path="res://assets/image/farm.png" id="9_mwfav"]
+[ext_resource type="Script" uid="uid://cifxpj1uvha6n" path="res://scripts/GridManager.gd" id="9_wp0k4"]
+[ext_resource type="Script" uid="uid://bmtd38plrdm24" path="res://scripts/ContractManager.gd" id="10_bjd11"]
+[ext_resource type="Script" uid="uid://dk66gggs40mx2" path="res://scripts/PlantManager.gd" id="12_bjd11"]
+[ext_resource type="Script" uid="uid://b0slxjfk5wn5m" path="res://scripts/FarmManager.gd" id="16_cvmbd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elqb8"]
+albedo_color = Color(0.2357224, 0.17644662, 0.05658546, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qnwvq"]
+material = SubResource("StandardMaterial3D_elqb8")
+size = Vector2(8, 8)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_elqb8"]
+
+[sub_resource type="Environment" id="Environment_elqb8"]
+
+[sub_resource type="Gradient" id="Gradient_elqb8"]
+offsets = PackedFloat32Array(0, 0.5527523, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rvslj"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0bbpv"]
+noise = SubResource("FastNoiseLite_rvslj")
+color_ramp = SubResource("Gradient_elqb8")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_elqb8"]
+
+[sub_resource type="Theme" id="Theme_elqb8"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rvslj"]
+
+[sub_resource type="Theme" id="Theme_0bbpv"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_elqb8"]
+device = -1
+keycode = 4194319
+
+[sub_resource type="Shortcut" id="Shortcut_rvslj"]
+events = [SubResource("InputEventKey_elqb8")]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0bbpv"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_0bbpv"]
+device = -1
+keycode = 4194321
+
+[sub_resource type="Shortcut" id="Shortcut_rarhs"]
+events = [SubResource("InputEventKey_0bbpv")]
+
+[node name="Main" type="Node3D" unique_id=204460448]
+script = ExtResource("1_elqb8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=381518849]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=703409185]
+mesh = SubResource("PlaneMesh_qnwvq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1623558604]
+shape = SubResource("WorldBoundaryShape3D_elqb8")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=508408272]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0.23818064, 6.2959127, 6.657671)
+environment = SubResource("Environment_elqb8")
+fov = 70.0
+size = 10.0
+script = ExtResource("2_qmy6f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1363034431]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 3.6320605, 0)
+
+[node name="Grid" type="Node3D" parent="." unique_id=1987421069]
+
+[node name="Decal" type="Decal" parent="." unique_id=2137145260]
+size = Vector3(0.5, 0.5, 0.5)
+texture_albedo = SubResource("NoiseTexture2D_0bbpv")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1113990799]
+
+[node name="MoneyLabel" type="Label" parent="HUD" unique_id=1307942109]
+material = SubResource("CanvasItemMaterial_elqb8")
+anchors_preset = -1
+anchor_left = 0.066
+anchor_top = 0.056
+anchor_right = 0.066
+anchor_bottom = 0.056
+offset_left = -20.031998
+offset_top = -11.288002
+offset_right = 19.968002
+offset_bottom = 11.711998
+theme = SubResource("Theme_elqb8")
+theme_override_colors/font_color = Color(0.295969, 0.985684, 0.30676863, 1)
+
+[node name="ErrorLabel" type="Label" parent="HUD" unique_id=336893883]
+material = SubResource("CanvasItemMaterial_rvslj")
+offset_left = 56.0
+offset_top = 600.0
+offset_right = 96.0
+offset_bottom = 623.0
+theme = SubResource("Theme_0bbpv")
+theme_override_colors/font_color = Color(0.9730566, 0, 0.19339931, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ErrorTimer" type="Timer" parent="HUD" unique_id=342804068]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=544461405]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -244.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HUD/VBoxContainer" unique_id=1618285575]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 24
+
+[node name="CostLabel" type="Label" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=286675881]
+layout_mode = 2
+text = "Cena: $10"
+
+[node name="ProfitLabel" type="Label" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=242007755]
+layout_mode = 2
+text = "Výdělek: $30"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/VBoxContainer" unique_id=1139211177]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PrevBtn" type="TextureButton" parent="HUD/VBoxContainer/HBoxContainer" unique_id=2145288053]
+layout_mode = 2
+shortcut = SubResource("Shortcut_rvslj")
+texture_normal = ExtResource("2_nxtc6")
+texture_hover = ExtResource("3_jlsqs")
+texture_disabled = ExtResource("4_q8u5g")
+
+[node name="PlantImage" type="TextureRect" parent="HUD/VBoxContainer/HBoxContainer" unique_id=2022943747]
+layout_mode = 2
+texture = ExtResource("6_3p2gp")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="HUD/VBoxContainer/HBoxContainer" unique_id=545651810]
+layout_mode = 2
+text = "Vybrany plant"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextBtn" type="TextureButton" parent="HUD/VBoxContainer/HBoxContainer" unique_id=1429565641]
+material = SubResource("CanvasItemMaterial_0bbpv")
+layout_mode = 2
+shortcut = SubResource("Shortcut_rarhs")
+texture_normal = ExtResource("5_lhr70")
+texture_hover = ExtResource("6_wp0k4")
+texture_disabled = ExtResource("7_bjd11")
+
+[node name="ContractPanel" type="PanelContainer" parent="HUD" unique_id=1601440405]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 65.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/ContractPanel" unique_id=614898375]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HUD/ContractPanel/HBoxContainer" unique_id=1549822840]
+layout_mode = 2
+texture = ExtResource("9_mwfav")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ContractLabel" type="Label" parent="HUD/ContractPanel/HBoxContainer" unique_id=878471364]
+layout_mode = 2
+
+[node name="AcceptButton" type="Button" parent="HUD/ContractPanel/HBoxContainer" unique_id=816772093]
+layout_mode = 2
+text = "Přijmout"
+
+[node name="ContractTimer" type="Timer" parent="HUD/ContractPanel" unique_id=1858213058]
+
+[node name="OfferTimer" type="Timer" parent="HUD/ContractPanel" unique_id=2033363033]
+
+[node name="XPLabel" type="Label" parent="HUD" unique_id=1759126899]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ExpandButton" type="Button" parent="HUD" unique_id=812821046]
+visible = false
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Rozšířit pole"
+
+[node name="HUDManager" type="CanvasLayer" parent="." unique_id=1373805828]
+script = ExtResource("8_jlsqs")
+metadata/_custom_type_script = "uid://1o2mnb6p3ktb"
+
+[node name="GridManager" type="Node3D" parent="." unique_id=1415787269]
+script = ExtResource("9_wp0k4")
+
+[node name="ContractManager" type="Node3D" parent="." unique_id=2035971504]
+script = ExtResource("10_bjd11")
+
+[node name="PlantManager" type="Node3D" parent="." unique_id=1678523997]
+script = ExtResource("12_bjd11")
+
+[node name="FarmManager" type="Node3D" parent="." unique_id=1300821545]
+script = ExtResource("16_cvmbd")
+metadata/_custom_type_script = "uid://b0slxjfk5wn5m"
+
+[connection signal="timeout" from="HUD/ErrorTimer" to="." method="_on_error_timer_timeout"]
+[connection signal="pressed" from="HUD/VBoxContainer/HBoxContainer/PrevBtn" to="PlantManager" method="_on_prev_btn_pressed"]
+[connection signal="pressed" from="HUD/VBoxContainer/HBoxContainer/NextBtn" to="PlantManager" method="_on_next_btn_pressed"]
+[connection signal="pressed" from="HUD/ExpandButton" to="." method="_on_expand_button_pressed"]
